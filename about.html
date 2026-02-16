@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+     <title>Ornamental Flower Growers Management System</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <!--   <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">-->
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #34AD54 0%, #2d8f47 100%);
+            --secondary-gradient: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --card-hover-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        body {
+            background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .top-header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar {
+            background: var(--primary-gradient) !important;
+            box-shadow: 0 4px 15px rgba(52, 173, 84, 0.3);
+            min-height: 80px;
+            padding: 1.5rem 0 !important;
+        }
+
+        .navbar-nav .nav-link {
+            transition: all 0.3s ease;
+            font-weight: 500;
+            padding: 0.5rem 1.5rem !important;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            transform: translateY(-2px);
+        }
+
+        .bg-hero {
+            background: var(--primary-gradient) !important;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 15px rgba(52, 173, 84, 0.3);
+        }
+
+        .bg-hero .btn {
+            border-radius: 50px;
+            padding: 0.875rem 2.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .bg-hero .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .about {
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .about .border {
+            border-radius: 20px !important;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .about .border:hover {
+            box-shadow: var(--card-hover-shadow);
+            transform: translateY(-5px);
+        }
+
+        .about h6 {
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .about h1 {
+            font-weight: 700;
+            color: #263A4F;
+        }
+
+        .facts {
+            background: var(--primary-gradient) !important;
+            border-radius: 20px;
+            margin: 3rem 0;
+            box-shadow: 0 8px 30px rgba(52, 173, 84, 0.3);
+        }
+
+        .facts .rounded-circle {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .facts .d-flex:hover .rounded-circle {
+            transform: scale(1.1);
+        }
+
+        .elegant-footer {
+            background: linear-gradient(135deg, #1e2d3f 0%, #263A4F 50%, #1e2d3f 100%);
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .elegant-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+
+        .footer-content {
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-section h5 {
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .footer-section h5::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: #34AD54;
+            transform: translateX(5px);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-contact-item i {
+            color: #34AD54;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a i {
+            margin-right: 0.75rem;
+            color: #34AD54;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #34AD54;
+            transform: translateX(5px);
+        }
+
+        .footer-links a:hover i {
+            transform: translateX(3px);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary-gradient);
+            border-color: #34AD54;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(52, 173, 84, 0.3);
+        }
+
+        .footer-bottom {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0;
+        }
+
+        .footer-bottom a {
+            color: #34AD54;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-bottom a:hover {
+            color: #2d8f47;
+            text-decoration: underline;
+        }
+
+        .back-to-top {
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-primary navbar-dark shadow-sm px-3 px-lg-5">
+        <a href="index.html" class="navbar-brand d-flex d-lg-none">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav mx-auto py-0">
+                <a href="index.html" class="nav-item nav-link">Home</a>
+                <a href="about.html" class="nav-item nav-link active">About</a>
+                <a href="service.html" class="nav-item nav-link">Service</a>
+                <a href="products.php" class="nav-item nav-link">Product</a>
+                <a href="contact.html" class="nav-item nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+
+
+ 
+    <div class="container-fluid about pt-5">
+        <div class="container">
+            <div class="row gx-5">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="d-flex h-100 border border-5 border-primary border-bottom-0 pt-4">
+                        <img class="img-fluid mt-auto mx-auto" src="img/about.png">
+                    </div>
+                </div>
+                <div class="col-lg-6 pb-5">
+                    <div class="mb-3 pb-2">
+                        <h6 class="text-primary text-uppercase">About Us</h6>
+                        <h1 class="display-5">Let's Bloom Together with Ornamental Flowers</h1>
+                    </div>
+                    <p class="mb-4">The Ornamental Flower Growers Management System is a comprehensive platform designed to support flower growers at every stage of their journey. Our goal is to create a unified space where growers can access expert guidance, manage plant care, and connect with buyers through a seamless marketplace. Whether you're a beginner or a seasoned professional, our platform provides real-time chat support, cultivation tools, and an easy-to-use marketplace to help you thrive. Join us in cultivating beauty, sustainability, and success in the ornamental flower industry.</p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-check-circle text-primary me-2 fs-5"></i>
+                                <span>Expert Guidance</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-check-circle text-primary me-2 fs-5"></i>
+                                <span>Plant Care Management</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-check-circle text-primary me-2 fs-5"></i>
+                                <span>Seamless Marketplace</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-check-circle text-primary me-2 fs-5"></i>
+                                <span>24/7 Support</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+
+
+ 
+    <!-- Mission & Vision Section -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="row gx-5">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="border border-5 border-primary border-bottom-0 p-4 h-100" style="border-radius: 20px;">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                                <i class="fa fa-bullseye fs-4 text-white"></i>
+                            </div>
+                            <h3 class="mb-0">Our Mission</h3>
+                        </div>
+                        <p class="mb-0">To empower ornamental flower growers with cutting-edge technology, expert knowledge, and a thriving marketplace that fosters sustainable growth, innovation, and success in the floral industry. We strive to bridge the gap between traditional cultivation methods and modern digital solutions.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="border border-5 border-primary border-bottom-0 p-4 h-100" style="border-radius: 20px;">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                                <i class="fa fa-eye fs-4 text-white"></i>
+                            </div>
+                            <h3 class="mb-0">Our Vision</h3>
+                        </div>
+                        <p class="mb-0">To become the leading digital platform for ornamental flower cultivation, recognized globally for innovation, sustainability, and community empowerment. We envision a future where every grower has access to the tools and knowledge needed to flourish in the ornamental flower industry.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Our Story Section -->
+    <div class="container-fluid py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-primary text-uppercase">Our Story</h6>
+                <h1 class="display-5 mb-4">Growing Excellence Since Day One</h1>
+            </div>
+            <div class="row gx-5">
+                <div class="col-lg-12">
+                    <div class="border border-5 border-primary border-bottom-0 p-5" style="border-radius: 20px;">
+                        <p class="lead mb-4">The Ornamental Flower Growers Management System was born from a simple yet powerful idea: to create a comprehensive digital ecosystem that supports flower growers at every stage of their journey. Founded by passionate agricultural experts and technology enthusiasts, our platform combines decades of horticultural knowledge with modern digital innovation.</p>
+                        <p class="mb-4">What started as a vision to help local growers has evolved into a robust platform serving thousands of users. We understand the challenges faced by ornamental flower growers—from managing plant health and care schedules to finding reliable buyers and staying updated with the latest cultivation techniques.</p>
+                        <p class="mb-0">Today, we're proud to offer a complete solution that includes plant care management, expert consultation, a thriving marketplace, and a supportive community. Our commitment to excellence and continuous improvement drives us to enhance our platform with new features and capabilities that make flower growing more accessible, profitable, and enjoyable for everyone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Values Section -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-primary text-uppercase">Core Values</h6>
+                <h1 class="display-5 mb-4">What Drives Us</h1>
+            </div>
+            <div class="row gx-4">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="border border-5 border-primary border-bottom-0 p-4 text-center h-100" style="border-radius: 20px;">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                            <i class="fa fa-leaf fs-2 text-white"></i>
+                        </div>
+                        <h5 class="mb-3">Sustainability</h5>
+                        <p class="mb-0">We promote eco-friendly practices and sustainable cultivation methods that protect our environment for future generations.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="border border-5 border-primary border-bottom-0 p-4 text-center h-100" style="border-radius: 20px;">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                            <i class="fa fa-lightbulb fs-2 text-white"></i>
+                        </div>
+                        <h5 class="mb-3">Innovation</h5>
+                        <p class="mb-0">We continuously embrace new technologies and methods to provide cutting-edge solutions for our community.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="border border-5 border-primary border-bottom-0 p-4 text-center h-100" style="border-radius: 20px;">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                            <i class="fa fa-handshake fs-2 text-white"></i>
+                        </div>
+                        <h5 class="mb-3">Community</h5>
+                        <p class="mb-0">We believe in the power of collaboration and building strong relationships within the ornamental flower growing community.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="border border-5 border-primary border-bottom-0 p-4 text-center h-100" style="border-radius: 20px;">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                            <i class="fa fa-star fs-2 text-white"></i>
+                        </div>
+                        <h5 class="mb-3">Excellence</h5>
+                        <p class="mb-0">We are committed to delivering the highest quality services and maintaining excellence in everything we do.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- What We Offer Section -->
+    <div class="container-fluid py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-primary text-uppercase">What We Offer</h6>
+                <h1 class="display-5 mb-4">Comprehensive Solutions for Growers</h1>
+            </div>
+            <div class="row gx-4">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="border border-5 border-primary border-bottom-0 p-4 h-100" style="border-radius: 20px;">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fa fa-shopping-cart fs-1 text-primary me-3"></i>
+                            <h5 class="mb-0">E-Commerce Marketplace</h5>
+                        </div>
+                        <p class="mb-0">A seamless online marketplace where growers can buy and sell ornamental flowers, plants, seeds, and gardening supplies with secure payment processing and order management.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="border border-5 border-primary border-bottom-0 p-4 h-100" style="border-radius: 20px;">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fa fa-comments fs-1 text-primary me-3"></i>
+                            <h5 class="mb-0">Expert Consultation</h5>
+                        </div>
+                        <p class="mb-0">Real-time chat support with experienced horticulturists and farm specialists who provide personalized advice and solutions for your cultivation challenges.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="border border-5 border-primary border-bottom-0 p-4 h-100" style="border-radius: 20px;">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fa fa-chart-line fs-1 text-primary me-3"></i>
+                            <h5 class="mb-0">Analytics & Reporting</h5>
+                        </div>
+                        <p class="mb-0">Comprehensive analytics dashboard to track your sales, plant health, care schedules, and business performance with detailed insights and reports.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="border border-5 border-primary border-bottom-0 p-4 h-100" style="border-radius: 20px;">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fa fa-book fs-1 text-primary me-3"></i>
+                            <h5 class="mb-0">Educational Resources</h5>
+                        </div>
+                        <p class="mb-0">Access to a rich library of articles, guides, and blog posts covering cultivation techniques, plant care tips, industry trends, and best practices.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="border border-5 border-primary border-bottom-0 p-4 h-100" style="border-radius: 20px;">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fa fa-bell fs-1 text-primary me-3"></i>
+                            <h5 class="mb-0">Notification System</h5>
+                        </div>
+                        <p class="mb-0">Stay informed with timely notifications about order updates, care reminders, marketplace activities, and important announcements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Us Section -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-primary text-uppercase">Why Choose Us</h6>
+                <h1 class="display-5 mb-4">Your Trusted Partner in Flower Growing</h1>
+            </div>
+            <div class="row gx-5">
+                <div class="col-lg-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fa fa-check text-white"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Expert Team</h5>
+                            <p class="mb-0">Our platform is backed by a team of experienced horticulturists, agricultural experts, and technology professionals dedicated to your success.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fa fa-check text-white"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>User-Friendly Platform</h5>
+                            <p class="mb-0">Intuitive interface designed for growers of all experience levels, making it easy to manage your plants, sales, and business operations.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fa fa-check text-white"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Secure & Reliable</h5>
+                            <p class="mb-0">Advanced security measures protect your data and transactions, ensuring a safe and trustworthy environment for all users.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fa fa-check text-white"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>24/7 Support</h5>
+                            <p class="mb-0">Round-the-clock customer support and expert consultation services to assist you whenever you need help or guidance.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fa fa-check text-white"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Continuous Innovation</h5>
+                            <p class="mb-0">We regularly update our platform with new features, improvements, and the latest industry insights to keep you ahead of the curve.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fa fa-check text-white"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5>Growing Community</h5>
+                            <p class="mb-0">Join a vibrant community of growers, share experiences, learn from each other, and grow together in the ornamental flower industry.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="container-fluid bg-primary facts py-5 mb-5">
+        <div class="container py-5">
+            <div class="row gx-5 gy-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="d-flex">
+                        <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fa fa-users fs-4 text-white"></i>
+                        </div>
+                        <div class="ps-4">
+                            <h5 class="text-white">Farm Specialists</h5>
+                            <h1 class="display-5 text-white mb-0" data-toggle="counter-up">100</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="d-flex">
+                        <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fa fa-mug-hot fs-4 text-white"></i>
+                        </div>
+                        <div class="ps-4">
+                            <h5 class="text-white">Happy Clients</h5>
+                            <h1 class="display-5 text-white mb-0" data-toggle="counter-up">1000</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="d-flex">
+                        <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fa fa-seedling fs-4 text-white"></i>
+                        </div>
+                        <div class="ps-4">
+                            <h5 class="text-white">Plants Managed</h5>
+                            <h1 class="display-5 text-white mb-0" data-toggle="counter-up">5000</h1>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="d-flex">
+                        <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <i class="fa fa-shopping-bag fs-4 text-white"></i>
+                        </div>
+                        <div class="ps-4">
+                            <h5 class="text-white">Orders Completed</h5>
+                            <h1 class="display-5 text-white mb-0" data-toggle="counter-up">2500</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+
+
+  
+    
+
+
+    <!-- Elegant Footer -->
+    <footer class="elegant-footer text-white">
+        <div class="container footer-content">
+            <div class="row g-4">
+                <!-- About Section -->
+                <div class="col-lg-4 col-md-6 footer-section">
+                    <h5>About OFGMS</h5>
+                    <p>Ornamental Flower Growers Management System - Your trusted partner in cultivating beauty, sustainability, and success in the ornamental flower industry.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 footer-section">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="bi bi-chevron-right"></i>Home</a></li>
+                        <li><a href="about.html"><i class="bi bi-chevron-right"></i>About Us</a></li>
+                        <li><a href="service.html"><i class="bi bi-chevron-right"></i>Services</a></li>
+                        <li><a href="products.php"><i class="bi bi-chevron-right"></i>Products</a></li>
+                        <li><a href="contact.html"><i class="bi bi-chevron-right"></i>Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="col-lg-2 col-md-6 footer-section">
+                    <h5>Our Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="service.html"><i class="bi bi-chevron-right"></i>Marketplace</a></li>
+                        <li><a href="service.html"><i class="bi bi-chevron-right"></i>Plant Care</a></li>
+                        <li><a href="test.php"><i class="bi bi-chevron-right"></i>Expert Chat</a></li>
+                        <li><a href="blog.php"><i class="bi bi-chevron-right"></i>Blog & Guides</a></li>
+                        <li><a href="service.html"><i class="bi bi-chevron-right"></i>Analytics</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-4 col-md-6 footer-section">
+                    <h5>Get In Touch</h5>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <div>
+                            <p class="mb-0">301/B, Rockhill, Badulla, Sri Lanka</p>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-envelope-fill"></i>
+                        <div>
+                            <p class="mb-0"><a href="mailto:shyamalikrishnthi3@gmail.com">shyamalikrishnthi3@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-telephone-fill"></i>
+                        <div>
+                            <p class="mb-0"><a href="tel:+94789243156">0789243156</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; 2024 <a href="#">OFGMS</a>. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p class="mb-0">Designed by <a href="#">Shyamali</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <a href="#" class="btn btn-secondary py-3 fs-4 back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+  
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+ 
+    <script src="js/main.js"></script>
+</body>
+</html>

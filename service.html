@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+   <title>Ornamental Flower Growers Management System</title>
+       <meta content="width=device-width, initial-scale=1.0" name="viewport">
+   
+    <link href="img/favicon.ico" rel="icon">
+
+   
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+ 
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+ 
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+  
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #34AD54 0%, #2d8f47 100%);
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --card-hover-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        body {
+            background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .top-header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar {
+            background: var(--primary-gradient) !important;
+            box-shadow: 0 4px 15px rgba(52, 173, 84, 0.3);
+            min-height: 80px;
+            padding: 1.5rem 0 !important;
+        }
+
+        .navbar-nav .nav-link {
+            transition: all 0.3s ease;
+            font-weight: 500;
+            padding: 0.5rem 1.5rem !important;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            transform: translateY(-2px);
+        }
+
+        .bg-hero {
+            background: var(--primary-gradient) !important;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 15px rgba(52, 173, 84, 0.3);
+        }
+
+        .bg-hero .btn {
+            border-radius: 50px;
+            padding: 0.875rem 2.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .bg-hero .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-item {
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            border: none;
+            height: 100%;
+        }
+
+        .service-item:hover {
+            box-shadow: var(--card-hover-shadow);
+            transform: translateY(-8px);
+        }
+
+        .service-item i {
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover i {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .bg-testimonial {
+            border-radius: 20px;
+            margin: 3rem 0;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .testimonial-item {
+            padding: 2rem;
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .elegant-footer {
+            background: linear-gradient(135deg, #1e2d3f 0%, #263A4F 50%, #1e2d3f 100%);
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .elegant-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+
+        .footer-content {
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-section h5 {
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .footer-section h5::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: #34AD54;
+            transform: translateX(5px);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-contact-item i {
+            color: #34AD54;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a i {
+            margin-right: 0.75rem;
+            color: #34AD54;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #34AD54;
+            transform: translateX(5px);
+        }
+
+        .footer-links a:hover i {
+            transform: translateX(3px);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary-gradient);
+            border-color: #34AD54;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(52, 173, 84, 0.3);
+        }
+
+        .footer-bottom {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0;
+        }
+
+        .footer-bottom a {
+            color: #34AD54;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-bottom a:hover {
+            color: #2d8f47;
+            text-decoration: underline;
+        }
+
+        .back-to-top {
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+   
+    <nav class="navbar navbar-expand-lg bg-primary navbar-dark shadow-sm px-3 px-lg-5">
+        <a href="index.html" class="navbar-brand d-flex d-lg-none">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav mx-auto py-0">
+                <a href="index.html" class="nav-item nav-link">Home</a>
+                <a href="about.html" class="nav-item nav-link">About</a>
+                <a href="service.html" class="nav-item nav-link active">Service</a>
+                <a href="products.php" class="nav-item nav-link">Product</a>
+                <a href="contact.html" class="nav-item nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+  
+
+
+   
+    <!-- Services Header -->
+    <div class="container-fluid py-5 bg-light">
+        <div class="container text-center">
+            <h6 class="text-primary text-uppercase mb-3">Our Services</h6>
+            <h1 class="display-5 mb-4">Comprehensive Solutions for Ornamental Flower Growers</h1>
+            <p class="lead mb-0">We provide a complete suite of services designed to support your ornamental flower growing journey from cultivation to commerce.</p>
+        </div>
+    </div>
+
+    <!-- Main Services Section -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="row g-5">
+                <!-- E-Commerce Marketplace -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-shopping-cart display-1 text-primary mb-3"></i>
+                        <h4>E-Commerce Marketplace</h4>
+                        <p class="mb-0">Buy and sell ornamental flowers, plants, seeds, and gardening supplies through our secure online marketplace. Features include product listings, shopping cart, secure checkout, order tracking, and multiple payment options. Connect with buyers and sellers nationwide.</p>
+                    </div>
+                </div>
+
+                <!-- Expert Consultation -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-comments display-1 text-primary mb-3"></i>
+                        <h4>Expert Consultation & Chat</h4>
+                        <p class="mb-0">Get real-time expert advice from experienced horticulturists and farm specialists. Our public and private chat services connect you with professionals who can help diagnose plant issues, provide cultivation tips, and answer your gardening questions instantly.</p>
+                    </div>
+                </div>
+
+                <!-- Plant Growing Instructions -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-seedling display-1 text-primary mb-3"></i>
+                        <h4>Plant Growing Instructions</h4>
+                        <p class="mb-0">Access comprehensive, step-by-step growing guides for various ornamental flowers. Our detailed instructions cover soil preparation, planting techniques, watering schedules, light requirements, and seasonal care. Perfect for beginners and experienced growers alike.</p>
+                    </div>
+                </div>
+
+                <!-- Product Reviews & Ratings -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-star display-1 text-primary mb-3"></i>
+                        <h4>Product Reviews & Ratings</h4>
+                        <p class="mb-0">Make informed purchasing decisions with authentic customer reviews and ratings. Share your experiences, read feedback from other growers, and help build a trusted community marketplace. Reviews help sellers improve and buyers choose quality products.</p>
+                    </div>
+                </div>
+
+                <!-- Wishlist Management -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-heart display-1 text-primary mb-3"></i>
+                        <h4>Wishlist Management</h4>
+                        <p class="mb-0">Save your favorite plants and products to your personal wishlist. Organize items you want to purchase later, track price changes, and receive notifications when wishlist items go on sale. Never lose track of products you're interested in.</p>
+                    </div>
+                </div>
+
+                <!-- Order Management -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-shopping-bag display-1 text-primary mb-3"></i>
+                        <h4>Order Management</h4>
+                        <p class="mb-0">Complete order management system for both buyers and sellers. Track order status from placement to delivery, view order history, manage returns, and access detailed invoices. Sellers can manage inventory and fulfill orders efficiently.</p>
+                    </div>
+                </div>
+
+                <!-- Shipping Address Management -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-map-marker-alt display-1 text-primary mb-3"></i>
+                        <h4>Shipping Address Management</h4>
+                        <p class="mb-0">Store and manage multiple shipping addresses for convenient checkout. Add, edit, and delete addresses, set default shipping locations, and ensure your orders are delivered to the right place every time.</p>
+                    </div>
+                </div>
+
+                <!-- Discount & Coupon System -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-tag display-1 text-primary mb-3"></i>
+                        <h4>Discount & Coupon System</h4>
+                        <p class="mb-0">Save money with our discount and coupon system. Apply promotional codes at checkout, enjoy seasonal sales, and take advantage of special offers. Sellers can create and manage discount campaigns to attract more customers.</p>
+                    </div>
+                </div>
+
+                <!-- Plant Health Monitoring -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-heartbeat display-1 text-primary mb-3"></i>
+                        <h4>Plant Health Monitoring</h4>
+                        <p class="mb-0">Monitor your plants' health with our tracking system. Record symptoms, track recovery progress, log treatments, and maintain health records. Get recommendations for common plant diseases and pest issues based on your observations.</p>
+                    </div>
+                </div>
+
+                <!-- Advanced Search & Filtering -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-search display-1 text-primary mb-3"></i>
+                        <h4>Advanced Search & Filtering</h4>
+                        <p class="mb-0">Find exactly what you're looking for with our powerful search and filtering system. Filter products by category, price range, plant type, seller rating, and more. Save search preferences and get notified about new matching products.</p>
+                    </div>
+                </div>
+
+                <!-- Notification System -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-bell display-1 text-primary mb-3"></i>
+                        <h4>Notification System</h4>
+                        <p class="mb-0">Stay informed with our comprehensive notification system. Receive alerts for order updates, care reminders, price drops, new messages, marketplace activities, and important announcements. Never miss important updates about your plants or orders.</p>
+                    </div>
+                </div>
+
+                <!-- Analytics & Reporting -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-chart-bar display-1 text-primary mb-3"></i>
+                        <h4>Analytics & Reporting</h4>
+                        <p class="mb-0">Track your business performance with detailed analytics and reports. Monitor sales trends, popular products, customer behavior, plant care completion rates, and revenue insights. Make data-driven decisions to grow your business.</p>
+                    </div>
+                </div>
+
+                <!-- User Profile Management -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-user-circle display-1 text-primary mb-3"></i>
+                        <h4>User Profile Management</h4>
+                        <p class="mb-0">Create and manage your comprehensive user profile. Update personal information, upload profile pictures, manage account settings, view activity history, and customize your preferences. Build your reputation as a trusted grower or buyer.</p>
+                    </div>
+                </div>
+
+                <!-- Blog & Content Management -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-blog display-1 text-primary mb-3"></i>
+                        <h4>Blog & Educational Content</h4>
+                        <p class="mb-0">Access a rich library of educational content including articles, guides, tips, and industry news. Learn about new cultivation techniques, seasonal care, plant varieties, and industry trends. Stay updated with the latest in ornamental flower growing.</p>
+                    </div>
+                </div>
+
+                <!-- Seller Dashboard -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-store display-1 text-primary mb-3"></i>
+                        <h4>Seller Dashboard</h4>
+                        <p class="mb-0">Comprehensive dashboard for sellers to manage their business. List products, track inventory, manage orders, view sales analytics, respond to customer inquiries, and optimize your store performance. Everything you need to run a successful online flower business.</p>
+                    </div>
+                </div>
+
+                <!-- Secure Payment Processing -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-credit-card display-1 text-primary mb-3"></i>
+                        <h4>Secure Payment Processing</h4>
+                        <p class="mb-0">Shop with confidence using our secure payment processing system. We support multiple payment methods including credit cards, debit cards, and digital wallets. All transactions are encrypted and protected with industry-standard security measures.</p>
+                    </div>
+                </div>
+
+                <!-- Mobile Responsive Platform -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center p-5">
+                        <i class="fa fa-mobile-alt display-1 text-primary mb-3"></i>
+                        <h4>Mobile Responsive Platform</h4>
+                        <p class="mb-0">Access all our services on any device. Our platform is fully responsive and optimized for smartphones, tablets, and desktops. Manage your plants, shop, and connect with experts from anywhere, anytime.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Benefits Section -->
+    <div class="container-fluid py-5 bg-primary text-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 mb-4">Why Choose Our Services?</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6 text-center">
+                    <div class="mb-3">
+                        <i class="fa fa-shield-alt fs-1 mb-3"></i>
+                        <h5>Secure & Reliable</h5>
+                        <p class="mb-0">Your data and transactions are protected with advanced security measures.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <div class="mb-3">
+                        <i class="fa fa-clock fs-1 mb-3"></i>
+                        <h5>24/7 Availability</h5>
+                        <p class="mb-0">Access our services anytime, anywhere with round-the-clock availability.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <div class="mb-3">
+                        <i class="fa fa-headset fs-1 mb-3"></i>
+                        <h5>Expert Support</h5>
+                        <p class="mb-0">Get help from experienced professionals whenever you need it.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 text-center">
+                    <div class="mb-3">
+                        <i class="fa fa-sync-alt fs-1 mb-3"></i>
+                        <h5>Regular Updates</h5>
+                        <p class="mb-0">We continuously improve and add new features based on user feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+
+
+    
+    <div class="container-fluid bg-testimonial py-5 mt-5" style="margin-bottom: 135px;">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <div class="owl-carousel testimonial-carousel p-5">
+                        <div class="testimonial-item text-center text-white">
+                            
+                            <p class="fs-5">"The Ornamental Flower Growers Management System has transformed the way I manage my flower business. The marketplace has helped me reach more customers, and the expert chat service provides valuable guidance on plant care. Connecting with other growers and sharing knowledge has been incredibly beneficial. Thanks to this platform, my ornamental flower business is flourishing!".</p>
+                            <hr class="mx-auto w-25">
+                            <h4 class="text-white mb-0">Nadeesha Mihirani</h4>
+                        </div>
+                        <div class="testimonial-item text-center text-white">
+                           
+                            <p class="fs-5">"As a passionate ornamental flower grower, the Ornamental Flower Growers Management System has been an invaluable resource for me. The detailed plant care guides are easy to follow and have helped me grow healthier, more vibrant flowers. The real-time chat feature connects me with experts and fellow growers, making it feel like I have a supportive community by my side. This platform is a must-have for any flower enthusiast!".</p>
+                            <hr class="mx-auto w-25">
+                            <h4 class="text-white mb-0">Hansika Dilshani</h4>
+                        </div>
+                        <div class="testimonial-item text-center text-white">
+
+                            <p class="fs-5">"I absolutely love the plant care guidance provided by the Ornamental Flower Growers Management System. As a beginner in ornamental gardening, I was unsure where to start, but the step-by-step instructions helped me nurture my first beautiful blooms. The marketplace is fantastic too—I can easily connect with buyers and fellow growers. Highly recommended for anyone passionate about flowers!".</p>
+                            <hr class="mx-auto w-25">
+                            <h4 class="text-white mb-0">Nirasha Balasuriya</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    
+
+   
+    <!-- Elegant Footer -->
+    <footer class="elegant-footer text-white">
+        <div class="container footer-content">
+            <div class="row g-4">
+                <!-- About Section -->
+                <div class="col-lg-4 col-md-6 footer-section">
+                    <h5>About OFGMS</h5>
+                    <p>Ornamental Flower Growers Management System - Your trusted partner in cultivating beauty, sustainability, and success in the ornamental flower industry.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 footer-section">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="bi bi-chevron-right"></i>Home</a></li>
+                        <li><a href="about.html"><i class="bi bi-chevron-right"></i>About Us</a></li>
+                        <li><a href="service.html"><i class="bi bi-chevron-right"></i>Services</a></li>
+                        <li><a href="products.php"><i class="bi bi-chevron-right"></i>Products</a></li>
+                        <li><a href="contact.html"><i class="bi bi-chevron-right"></i>Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="col-lg-2 col-md-6 footer-section">
+                    <h5>Our Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="service.html"><i class="bi bi-chevron-right"></i>Marketplace</a></li>
+                        <li><a href="service.html"><i class="bi bi-chevron-right"></i>Plant Care</a></li>
+                        <li><a href="test.php"><i class="bi bi-chevron-right"></i>Expert Chat</a></li>
+                        <li><a href="blog.php"><i class="bi bi-chevron-right"></i>Blog & Guides</a></li>
+                        <li><a href="service.html"><i class="bi bi-chevron-right"></i>Analytics</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-4 col-md-6 footer-section">
+                    <h5>Get In Touch</h5>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <div>
+                            <p class="mb-0">301/B, Rockhill, Badulla, Sri Lanka</p>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-envelope-fill"></i>
+                        <div>
+                            <p class="mb-0"><a href="mailto:shyamalikrishnthi3@gmail.com">shyamalikrishnthi3@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-telephone-fill"></i>
+                        <div>
+                            <p class="mb-0"><a href="tel:+94789243156">0789243156</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; 2024 <a href="#">OFGMS</a>. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p class="mb-0">Designed by <a href="#">Shyamali</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+   
+
+
+  
+    <a href="#" class="btn btn-secondary py-3 fs-4 back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    
+    <script src="js/main.js"></script>
+</body>
+</html>

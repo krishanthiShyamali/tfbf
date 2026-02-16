@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Ornamental Flower Growers Management System</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+
+
+    <link href="img/favicon.ico" rel="icon">
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #34AD54 0%, #2d8f47 100%);
+            --secondary-gradient: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --card-hover-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        body {
+            background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .top-header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar {
+            background: var(--primary-gradient) !important;
+            box-shadow: 0 4px 15px rgba(52, 173, 84, 0.3);
+            min-height: 80px;
+            padding: 1.5rem 0 !important;
+        }
+
+        .navbar-nav .nav-link {
+            transition: all 0.3s ease;
+            font-weight: 500;
+            padding: 0.5rem 1.5rem !important;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            transform: translateY(-2px);
+        }
+
+        /* Enhanced Hero Section */
+        .carousel-image-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-image {
+            height: 600px;
+            object-fit: cover;
+            filter: brightness(0.9);
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item:hover .carousel-image {
+            transform: scale(1.05);
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 25px;
+            padding: 4rem 3rem !important;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .carousel-caption h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .carousel-caption .btn {
+            border-radius: 50px;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            border: 2px solid transparent;
+            margin: 0.5rem;
+        }
+
+        .carousel-caption .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .carousel-caption .btn-primary {
+            background: var(--primary-gradient);
+        }
+
+        .carousel-caption .btn-secondary {
+            background: var(--secondary-gradient);
+        }
+
+        .carousel-caption .btn-warning {
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+            color: #fff;
+        }
+
+        /* Enhanced About Section */
+        .about {
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+            padding: 5rem 0;
+        }
+
+        .about .border {
+            border-radius: 25px !important;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            border: 5px solid #34AD54 !important;
+            transition: all 0.3s ease;
+        }
+
+        .about .border:hover {
+            box-shadow: var(--card-hover-shadow);
+            transform: translateY(-5px);
+        }
+
+        .about h6 {
+            letter-spacing: 3px;
+            font-weight: 700;
+            color: #34AD54;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .about h1 {
+            font-weight: 800;
+            color: #263A4F;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #555;
+        }
+
+        /* Enhanced Facts Section */
+        .facts {
+            background: var(--primary-gradient) !important;
+            border-radius: 25px;
+            margin: 4rem 0;
+            box-shadow: 0 10px 40px rgba(52, 173, 84, 0.4);
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .facts::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .facts .rounded-circle {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            width: 70px !important;
+            height: 70px !important;
+        }
+
+        .facts .d-flex:hover .rounded-circle {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .facts h5 {
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .facts .display-5 {
+            font-weight: 800;
+            font-size: 3rem;
+        }
+
+        /* Enhanced Service Section */
+        .service-item {
+            border-radius: 25px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            border: none;
+            height: 100%;
+            background: #ffffff !important;
+            padding: 3rem 2rem !important;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-item:hover {
+            box-shadow: var(--card-hover-shadow);
+            transform: translateY(-10px);
+        }
+
+        .service-item i {
+            transition: all 0.4s ease;
+            color: #34AD54;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-item:hover i {
+            transform: scale(1.3) rotate(10deg);
+            color: #2d8f47;
+        }
+
+        .service-item h4 {
+            font-weight: 700;
+            color: #263A4F;
+            margin-bottom: 1rem;
+        }
+
+        .service-item p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Enhanced Product Section */
+        .product-item {
+            border-radius: 25px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            overflow: hidden;
+            border: none;
+            background: #ffffff;
+            padding: 1.5rem;
+        }
+
+        .product-item:hover {
+            box-shadow: var(--card-hover-shadow);
+            transform: translateY(-10px);
+        }
+
+        .product-item img {
+            transition: transform 0.5s ease;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .product-item:hover img {
+            transform: scale(1.15);
+        }
+
+        .btn-action .btn {
+            border-radius: 50px;
+            box-shadow: 0 6px 20px rgba(52, 173, 84, 0.4);
+            transition: all 0.4s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-action .btn:hover {
+            transform: scale(1.2) rotate(360deg);
+            box-shadow: 0 8px 25px rgba(52, 173, 84, 0.6);
+        }
+
+        /* Enhanced Testimonial Section */
+        .bg-testimonial {
+            background: linear-gradient(135deg, #263A4F 0%, #1e2d3f 100%) !important;
+            border-radius: 20px;
+            margin: 2rem 0;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg-testimonial::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.05)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .testimonial-item {
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+            line-height: 1.8;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.95);
+            position: relative;
+            padding: 0 1.5rem;
+        }
+
+        .testimonial-item p::before {
+            content: '"';
+            font-size: 3.5rem;
+            position: absolute;
+            left: -5px;
+            top: -15px;
+            color: rgba(52, 173, 84, 0.3);
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-item h5 {
+            font-weight: 700;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-item hr {
+            border-color: rgba(52, 173, 84, 0.5);
+            border-width: 2px;
+            width: 60px;
+            margin: 0.75rem auto;
+        }
+
+        .elegant-footer {
+            background: linear-gradient(135deg, #1e2d3f 0%, #263A4F 50%, #1e2d3f 100%);
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .elegant-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+
+        .footer-content {
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-section h5 {
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .footer-section h5::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: #34AD54;
+            transform: translateX(5px);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-contact-item i {
+            color: #34AD54;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a i {
+            margin-right: 0.75rem;
+            color: #34AD54;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #34AD54;
+            transform: translateX(5px);
+        }
+
+        .footer-links a:hover i {
+            transform: translateX(3px);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary-gradient);
+            border-color: #34AD54;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(52, 173, 84, 0.3);
+        }
+
+        .footer-bottom {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0;
+        }
+
+        .footer-bottom a {
+            color: #34AD54;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-bottom a:hover {
+            color: #2d8f47;
+            text-decoration: underline;
+        }
+
+        .back-to-top {
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Enhanced Carousel Controls */
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .carousel-control-prev {
+            left: 30px;
+        }
+
+        .carousel-control-next {
+            right: 30px;
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-50%) scale(1.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Section Spacing */
+        .container-fluid.py-5 {
+            padding-top: 5rem !important;
+            padding-bottom: 5rem !important;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Enhanced Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Product Carousel Enhancement */
+        .product-carousel .owl-item {
+            padding: 0 15px;
+        }
+
+        /* Testimonial Carousel Enhancement */
+        .testimonial-carousel .owl-item {
+            padding: 0 20px;
+        }
+
+        /* Features Section */
+        .feature-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            height: 100%;
+            border: 2px solid transparent;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-hover-shadow);
+            border-color: #34AD54;
+        }
+
+        .feature-box i {
+            font-size: 3rem;
+            color: #34AD54;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .feature-box:hover i {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .feature-box h4 {
+            font-weight: 700;
+            color: #263A4F;
+            margin-bottom: 1rem;
+        }
+
+        .feature-box p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Why Choose Us Section */
+        .why-choose-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .why-choose-item:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            transform: translateX(10px);
+        }
+
+        .why-choose-item i {
+            font-size: 2.5rem;
+            color: #34AD54;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .why-choose-item h5 {
+            font-weight: 700;
+            color: #263A4F;
+            margin-bottom: 0.5rem;
+        }
+
+        .why-choose-item p {
+            color: #666;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        /* How It Works Section */
+        .step-item {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 6px 20px rgba(52, 173, 84, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .step-item:hover .step-number {
+            transform: scale(1.15) rotate(360deg);
+        }
+
+        .step-item h4 {
+            font-weight: 700;
+            color: #263A4F;
+            margin-bottom: 1rem;
+        }
+
+        .step-item p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Stats Enhancement */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+            font-weight: 500;
+        }
+    </style>
+    
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-primary navbar-dark shadow-sm px-3 px-lg-5">
+        <a href="index.html" class="navbar-brand d-flex d-lg-none">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav mx-auto py-0">
+                <a href="index.html" class="nav-item nav-link active">Home</a>
+                <a href="about.html" class="nav-item nav-link">About</a>
+                <a href="service.html" class="nav-item nav-link">Service</a>
+                <a href="products.php" class="nav-item nav-link">Product</a>
+                
+                <a href="contact.html" class="nav-item nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+    <div class="container-fluid p-0 position-relative">
+        <div class="hero-section">
+            <div class="carousel-image-wrapper">
+                <img class="w-100 carousel-image" src="./img/carousel-1.jpg" alt="Ornamental Flowers">
+            </div>
+            <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+                <div class="text-center p-5" style="max-width: 900px; z-index: 2;">
+                    <h1 class="display-1 text-white mb-4" style="font-weight: 700; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Ornamental Flowers for a Beautiful and Vibrant Life</h1>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="Login1.php" class="btn btn-primary py-md-3 px-md-5">Log in</a>
+                        <a href="products.php" class="btn btn-secondary py-md-3 px-md-5">Online Market</a>
+                        <a href="Adminlogin.php" class="btn btn-warning py-md-3 px-md-5">Admin Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+
+
+
+
+    <div class="container-fluid about pt-5">
+        <div class="container">
+            <div class="row gx-5">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="d-flex h-100 border border-5 border-primary border-bottom-0 pt-4">
+                        <img class="img-fluid mt-auto mx-auto" src="img/about.png">
+                    </div>
+                </div>
+                <div class="col-lg-6 pb-5">
+                    <div class="mb-3 pb-2">
+                        <h6 class="text-primary text-uppercase">About Us</h6>
+                        <h1 class="display-5">Let's Bloom Together with Ornamental Flowers</h1>
+                    </div>
+                    <p class="mb-4">The Ornamental Flower Growers Management System is a comprehensive platform designed to support flower growers at every stage of their journey. Our goal is to create a unified space where growers can access expert guidance, manage plant care, and connect with buyers through a seamless marketplace. Whether you're a beginner or a seasoned professional, our platform provides real-time chat support, cultivation tools, and an easy-to-use marketplace to help you thrive. Join us in cultivating beauty, sustainability, and success in the ornamental flower industry.
+                    </p>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="container-fluid bg-primary facts py-5 mb-5">
+        <div class="container py-5">
+            <div class="row gx-5 gy-4 justify-content-center">
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="stat-card">
+                        <i class="fa fa-users"></i>
+                        <h3 data-toggle="counter-up">100</h3>
+                        <p>Farm Specialists</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="stat-card">
+                        <i class="fa fa-mug-hot"></i>
+                        <h3 data-toggle="counter-up">1000</h3>
+                        <p>Happy Clients</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="stat-card">
+                        <i class="fa fa-seedling"></i>
+                        <h3 data-toggle="counter-up">500</h3>
+                        <p>Plant Varieties</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="stat-card">
+                        <i class="fa fa-shopping-cart"></i>
+                        <h3 data-toggle="counter-up">5000</h3>
+                        <p>Orders Completed</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-6">
+                    <div class="stat-card">
+                        <i class="fa fa-star"></i>
+                        <h3 data-toggle="counter-up">4.9</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+
+    <div class="container-fluid py-5" style="background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-primary text-uppercase mb-3" style="letter-spacing: 3px; font-weight: 700; font-size: 0.9rem;">Our Services</h6>
+                <h1 class="display-5 fw-bold" style="color: #263A4F; margin-bottom: 1rem;">What We Offer</h1>
+                <p class="lead text-muted" style="max-width: 600px; margin: 0 auto;">Comprehensive solutions for ornamental flower growers</p>
+            </div>
+            <div class="row g-5">
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center">
+                        <i class="fa fa-seedling display-1 mb-3"></i>
+                        <h4>Plant Growing Instructions</h4>
+                        <p class="mb-0">Unlock the secrets to successful cultivation with our expertly crafted plant growing instructions. Whether you're a beginner or an experienced gardener, our step-by-step guides will help you nurture thriving plants and reap a bountiful harvest.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center">
+                        <i class="fa fa-carrot display-1 mb-3"></i>
+                        <h4>Marketplace</h4>
+                        <p class="mb-0">Connect with local farmers and embrace fresh, sustainable produce through our user-friendly marketplace. Buy and sell with confidence, knowing you're supporting the growth of your community and promoting environmentally friendly practices.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-item bg-light text-center">
+                        <i class="fa fa-users display-1 mb-3"></i>
+                        <h4>Public Chat Service</h4>
+                        <p class="mb-0">Join our lively and engaging public chat service to seek advice, exchange tips, and interact with a community of passionate plant enthusiasts. Get real-time guidance from experienced growers and be part of a knowledge-sharing ecosystem.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+
+
+   
+
+
+    <div class="container-fluid py-5" style="background: #ffffff;">
+        <div class="container">
+            <div class="mx-auto text-center mb-5" style="max-width: 600px;">
+                <h6 class="text-primary text-uppercase mb-3" style="letter-spacing: 3px; font-weight: 700; font-size: 0.9rem;">Our Market</h6>
+                <h1 class="display-5 fw-bold" style="color: #263A4F; margin-bottom: 1rem;">Fresh Ornamental Flowers</h1>
+                <p class="lead text-muted">Discover our premium collection of beautiful ornamental flowers</p>
+            </div>
+            <div class="owl-carousel product-carousel px-5">
+                <div class="pb-5">
+                    <div class="product-item position-relative bg-white d-flex flex-column text-center">
+                        <img class="img-fluid mb-4" src="img/product-1.png" alt="">
+                        
+                        <div class="btn-action d-flex justify-content-center">
+                            <a class="btn bg-primary py-2 px-3" href=""><i class="bi bi-cart text-white"></i></a>
+                        
+                        </div>
+                    </div>
+                </div>
+                <div class="pb-5">
+                    <div class="product-item position-relative bg-white d-flex flex-column text-center">
+                        <img class="img-fluid mb-4" src="img/product-2.png" alt="">
+                        
+                        <div class="btn-action d-flex justify-content-center">
+                            <a class="btn bg-primary py-2 px-3" href=""><i class="bi bi-cart text-white"></i></a>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="pb-5">
+                    <div class="product-item position-relative bg-white d-flex flex-column text-center">
+                        <img class="img-fluid mb-4" src="img/product-1.png" alt="">
+                    
+                        <div class="btn-action d-flex justify-content-center">
+                            <a class="btn bg-primary py-2 px-3" href=""><i class="bi bi-cart text-white"></i></a>
+                         
+                        </div>
+                    </div>
+                </div>
+                <div class="pb-5">
+                    <div class="product-item position-relative bg-white d-flex flex-column text-center">
+                        <img class="img-fluid mb-4" src="img/product-2.png" alt="">
+                        <div class="btn-action d-flex justify-content-center">
+                            <a class="btn bg-primary py-2 px-3" href=""><i class="bi bi-cart text-white"></i></a>
+                           
+                    </div>
+                </div>
+              
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container-fluid py-5" style="background: #ffffff;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-primary text-uppercase mb-3" style="letter-spacing: 3px; font-weight: 700; font-size: 0.9rem;">Platform Features</h6>
+                <h1 class="display-5 fw-bold" style="color: #263A4F; margin-bottom: 1rem;">Everything You Need to Succeed</h1>
+                <p class="lead text-muted" style="max-width: 600px; margin: 0 auto;">Comprehensive tools and features designed for ornamental flower growers</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-box">
+                        <i class="bi bi-chat-dots"></i>
+                        <h4>Expert Consultation</h4>
+                        <p>Connect with experienced growers and agricultural experts through our real-time chat service. Get instant answers to your questions.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-box">
+                        <i class="bi bi-graph-up"></i>
+                        <h4>Analytics Dashboard</h4>
+                        <p>Track your sales, monitor plant health, and analyze market trends with our comprehensive analytics and reporting tools.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-box">
+                        <i class="bi bi-heart"></i>
+                        <h4>Wishlist & Favorites</h4>
+                        <p>Save your favorite plants and products to your wishlist. Get notified when prices drop or new varieties become available.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-box">
+                        <i class="bi bi-star"></i>
+                        <h4>Reviews & Ratings</h4>
+                        <p>Share your experiences and read reviews from other growers. Help build a trusted community of flower enthusiasts.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-box">
+                        <i class="bi bi-bell"></i>
+                        <h4>Smart Notifications</h4>
+                        <p>Stay updated with order status, care reminders, market updates, and community activities through our notification system.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Us Section -->
+    <div class="container-fluid py-5" style="background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="text-center mb-4">
+                        <h6 class="text-primary text-uppercase mb-3" style="letter-spacing: 3px; font-weight: 700; font-size: 0.9rem;">Why Choose Us</h6>
+                        <h1 class="display-5 fw-bold" style="color: #263A4F; margin-bottom: 1rem;">Your Trusted Partner in Flower Growing</h1>
+                        <p class="lead text-muted">We're committed to helping you succeed in the ornamental flower industry</p>
+                    </div>
+                    <div class="why-choose-item">
+                        <i class="bi bi-shield-check"></i>
+                        <div>
+                            <h5>Secure & Reliable</h5>
+                            <p>Your data and transactions are protected with industry-standard security measures. We prioritize your privacy and safety.</p>
+                        </div>
+                    </div>
+                    <div class="why-choose-item">
+                        <i class="bi bi-people"></i>
+                        <div>
+                            <h5>Expert Community</h5>
+                            <p>Join a vibrant community of experienced growers, agricultural experts, and flower enthusiasts who are always ready to help.</p>
+                        </div>
+                    </div>
+                    <div class="why-choose-item">
+                        <i class="bi bi-lightning-charge"></i>
+                        <div>
+                            <h5>Fast & Efficient</h5>
+                            <p>Our platform is optimized for speed and performance, ensuring you can access all features quickly and seamlessly.</p>
+                        </div>
+                    </div>
+                    <div class="why-choose-item">
+                        <i class="bi bi-phone"></i>
+                        <div>
+                            <h5>Mobile Friendly</h5>
+                            <p>Access all features on any device. Our responsive design ensures a perfect experience on desktop, tablet, or mobile.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="d-flex h-100 border border-5 border-primary border-bottom-0 pt-4" style="border-radius: 25px; overflow: hidden; box-shadow: var(--card-shadow);">
+                        <img class="img-fluid mt-auto mx-auto" src="img/about.png" alt="Why Choose Us">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="container-fluid py-5" style="background: #ffffff;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-primary text-uppercase mb-3" style="letter-spacing: 3px; font-weight: 700; font-size: 0.9rem;">Getting Started</h6>
+                <h1 class="display-5 fw-bold" style="color: #263A4F; margin-bottom: 1rem;">How It Works</h1>
+                <p class="lead text-muted" style="max-width: 600px; margin: 0 auto;">Start your journey in just a few simple steps</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <h4>Create Account</h4>
+                        <p>Sign up for free and create your grower profile. It takes less than 2 minutes to get started.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <h4>Explore Plants</h4>
+                        <p>Browse our extensive catalog of ornamental flowers. Learn about care requirements and growing conditions.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <h4>Get Support</h4>
+                        <p>Connect with experts, join discussions, and access detailed guides to help you grow successfully.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <h4>Start Growing</h4>
+                        <p>Use our marketplace to buy or sell, track your plants with our calendar, and watch your garden flourish.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+    <div class="container-fluid bg-testimonial py-3 mt-4" style="margin-bottom: 60px;">
+        <div class="container py-3">
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <div class="owl-carousel testimonial-carousel p-3">
+                        <div class="testimonial-item text-center text-white">
+                            
+                            <p class="fs-6">"The Ornamental Flower Growers Management System has transformed the way I manage my flower business. The marketplace has helped me reach more customers, and the expert chat service provides valuable guidance on plant care. Connecting with other growers and sharing knowledge has been incredibly beneficial. Thanks to this platform, my ornamental flower business is flourishing!".</p>
+                            <hr class="mx-auto w-25">
+                            <h5 class="text-white mb-0">Nadeesha Mihirani</h5>
+                        </div>
+                        <div class="testimonial-item text-center text-white">
+                           
+                            <p class="fs-6">"As a passionate ornamental flower grower, the Ornamental Flower Growers Management System has been an invaluable resource for me. The detailed plant care guides are easy to follow and have helped me grow healthier, more vibrant flowers. The real-time chat feature connects me with experts and fellow growers, making it feel like I have a supportive community by my side. This platform is a must-have for any flower enthusiast!".</p>
+                            <hr class="mx-auto w-25">
+                            <h5 class="text-white mb-0">Hansika Dilshani</h5>
+                        </div>
+                        <div class="testimonial-item text-center text-white">
+
+                            <p class="fs-6">"I absolutely love the plant care guidance provided by the Ornamental Flower Growers Management System. As a beginner in ornamental gardening, I was unsure where to start, but the step-by-step instructions helped me nurture my first beautiful blooms. The marketplace is fantastic too—I can easily connect with buyers and fellow growers. Highly recommended for anyone passionate about flowers!".</p>
+                            <hr class="mx-auto w-25">
+                            <h5 class="text-white mb-0">Nirasha Balasuriya</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    
+
+
+    <!-- Elegant Footer -->
+    <footer class="elegant-footer text-white">
+        <div class="container footer-content">
+            <div class="row g-4">
+                <!-- About Section -->
+                <div class="col-lg-4 col-md-6 footer-section">
+                    <h5>About OFGMS</h5>
+                    <p>Ornamental Flower Growers Management System - Your trusted partner in cultivating beauty, sustainability, and success in the ornamental flower industry.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6 footer-section">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="bi bi-chevron-right"></i>Home</a></li>
+                        <li><a href="about.html"><i class="bi bi-chevron-right"></i>About Us</a></li>
+                        <li><a href="service.html"><i class="bi bi-chevron-right"></i>Services</a></li>
+                        <li><a href="products.php"><i class="bi bi-chevron-right"></i>Products</a></li>
+                        <li><a href="contact.html"><i class="bi bi-chevron-right"></i>Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="col-lg-2 col-md-6 footer-section">
+                    <h5>Our Services</h5>
+                    <ul class="footer-links">
+                        <li><a href="service.html"><i class="bi bi-chevron-right"></i>Marketplace</a></li>
+                        <li><a href="service.html"><i class="bi bi-chevron-right"></i>Plant Care</a></li>
+                        <li><a href="test.php"><i class="bi bi-chevron-right"></i>Expert Chat</a></li>
+                        <li><a href="blog.php"><i class="bi bi-chevron-right"></i>Blog & Guides</a></li>
+                        <li><a href="service.html"><i class="bi bi-chevron-right"></i>Analytics</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-4 col-md-6 footer-section">
+                    <h5>Get In Touch</h5>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <div>
+                            <p class="mb-0">301/B, Rockhill, Badulla, Sri Lanka</p>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-envelope-fill"></i>
+                        <div>
+                            <p class="mb-0"><a href="mailto:shyamalikrishnthi3@gmail.com">shyamalikrishnthi3@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-telephone-fill"></i>
+                        <div>
+                            <p class="mb-0"><a href="tel:+94789243156">0789243156</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; <?php echo date('Y'); ?> <a href="#">OFGMS</a>. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p class="mb-0">Designed by <a href="#">Shyamali</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+ 
+    <a href="#" class="btn btn-secondary py-3 fs-4 back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+   
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    
+    <script src="js/main.js"></script>
+</body>
+
+</html>
